@@ -150,6 +150,13 @@ action.yml                    reusable GitHub Action
 uv sync && uv run pytest && uv run ruff check . && uv run mypy
 ```
 
+## Demo film
+
+`film/` renders the demo video from HTML scenes: `film/capture.py` records the real CLI output,
+`film/render.cjs` (Playwright + headless Chrome + ffmpeg) captures every frame including the live
+viewer, and `film/music.py` synthesizes the background score with numpy. No voice-over, no
+external services.
+
 ## Provenance
 
 Built from scratch during the Bittensor Global Hackathon 2026 window (December 2026) by

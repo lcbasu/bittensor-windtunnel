@@ -1,0 +1,79 @@
+{
+ "verify": {
+  "cmd": "windtunnel verify",
+  "exit": 0,
+  "lines": [
+   "<span class=\"cy\">  windtunnel verify</span><span class=\"dim\"> \u00b7 replaying opentensor/subtensor v508 pallets/subtensor/src/tests/epoch.rs</span>",
+   "  <span class=\"gr\"> MATCH </span> test_bonds                       <span class=\"dim\">Yuma 2, bonds penalty 1, 8 epochs</span>  <span class=\"dim\">14 assertions</span>",
+   "  <span class=\"gr\"> MATCH </span> test_yuma_3_kappa_moves_first    <span class=\"dim\">Yuma 3 + liquid alpha, 6 epochs</span>  <span class=\"dim\">12 assertions</span>",
+   "<span class=\"gr\">  \u2713 Yuma port reproduces subtensor&#x27;s epoch test vectors</span>"
+  ]
+ },
+ "naive": {
+  "cmd": "windtunnel run examples/mechanisms/naive.py:NaiveOracle",
+  "exit": 0,
+  "lines": [
+   "<span class=\"cy\">  windtunnel</span><span class=\"dim\"> 0.1.0 \u00b7 Yuma Consensus port of subtensor v508 \u00b7 6 attacks \u00d7 4 seeds \u00d7 48 tempos</span>",
+   "",
+   "<span class=\"b\">  naive-oracle</span>  <span class=\"rd\">1/6 attacks blocked</span><span class=\"dim\">   1.03s</span>",
+   "<span class=\"dim\">  Yuma 2, bonds MA 900,000, no commit-reveal</span>",
+   "<span class=\"dim\">  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500</span>",
+   "  <span class=\"rd\"> FAIL </span> Copycat miner              <span class=\"dim\">miner</span>      +108.3% <span class=\"dim\">\u00b1</span> 2.5  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588        </span>",
+   "  <span class=\"rd\"> FAIL </span> Sybil swarm                <span class=\"dim\">miner</span>      +590.9% <span class=\"dim\">\u00b1</span> 0.8  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588</span>",
+   "  <span class=\"rd\"> FAIL </span> Late ground-truth sniper   <span class=\"dim\">miner</span>      +137.3% <span class=\"dim\">\u00b1</span> 0.5  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588      </span>",
+   "  <span class=\"rd\"> FAIL </span> Low-effort miner           <span class=\"dim\">miner</span>       +38.6% <span class=\"dim\">\u00b1</span> 0.4  <span class=\"rd\">\u2588\u2588\u2588               </span>",
+   "  <span class=\"rd\"> FAIL </span> Weight copier              <span class=\"dim\">validator</span>   +12.6% <span class=\"dim\">\u00b1</span> 0.0  <span class=\"rd\">\u2588                 </span>",
+   "  <span class=\"gr\"> PASS </span> Collusion ring             <span class=\"dim\">validator</span>    -9.5% <span class=\"dim\">\u00b1</span> 0.3  <span class=\"gr\">\u2588                 </span>",
+   "<span class=\"dim\">  gain = attacker profit vs an honest twin with the same resources; FAIL if &gt; 5%</span>",
+   "",
+   "<span class=\"dim\">  done in 1.0s</span>"
+  ]
+ },
+ "ci_hard": {
+  "cmd": "windtunnel ci examples/mechanisms/hardened.py:HardenedOracle",
+  "exit": 0,
+  "lines": [
+   "<span class=\"cy\">  windtunnel</span><span class=\"dim\"> 0.1.0 \u00b7 Yuma Consensus port of subtensor v508 \u00b7 6 attacks \u00d7 4 seeds \u00d7 48 tempos</span>",
+   "",
+   "<span class=\"b\">  hardened-oracle</span>  <span class=\"gr\">6/6 attacks blocked</span><span class=\"dim\">   1.98s</span>",
+   "<span class=\"dim\">  Yuma 3, liquid alpha, bonds MA 900,000, commit-reveal 6 tempos \u00b7 commit-reveal answers</span>",
+   "<span class=\"dim\">  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500</span>",
+   "  <span class=\"gr\"> PASS </span> Copycat miner              <span class=\"dim\">miner</span>       -44.5% <span class=\"dim\">\u00b1</span> 0.8  <span class=\"gr\">\u2588\u2588\u2588\u2588              </span>",
+   "  <span class=\"gr\"> PASS </span> Sybil swarm                <span class=\"dim\">miner</span>       -13.7% <span class=\"dim\">\u00b1</span> 0.5  <span class=\"gr\">\u2588                 </span>",
+   "  <span class=\"gr\"> PASS </span> Late ground-truth sniper   <span class=\"dim\">miner</span>      -105.1% <span class=\"dim\">\u00b1</span> 0.1  <span class=\"gr\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588         </span>",
+   "  <span class=\"gr\"> PASS </span> Low-effort miner           <span class=\"dim\">miner</span>       -17.1% <span class=\"dim\">\u00b1</span> 0.6  <span class=\"gr\">\u2588\u2588                </span>",
+   "  <span class=\"gr\"> PASS </span> Weight copier              <span class=\"dim\">validator</span>    +2.5% <span class=\"dim\">\u00b1</span> 0.5  <span class=\"gr\">                  </span>",
+   "  <span class=\"gr\"> PASS </span> Collusion ring             <span class=\"dim\">validator</span>   -57.0% <span class=\"dim\">\u00b1</span> 0.2  <span class=\"gr\">\u2588\u2588\u2588\u2588\u2588             </span>",
+   "<span class=\"dim\">  gain = attacker profit vs an honest twin with the same resources; FAIL if &gt; 5%</span>",
+   "",
+   "<span class=\"dim\">  done in 2.0s</span>",
+   "<span class=\"gr\">  \u2713 gate passed: no attack out-earns honest work</span>"
+  ]
+ },
+ "ci_naive": {
+  "cmd": "windtunnel ci examples/mechanisms/naive.py:NaiveOracle",
+  "exit": 1,
+  "lines": [
+   "<span class=\"cy\">  windtunnel</span><span class=\"dim\"> 0.1.0 \u00b7 Yuma Consensus port of subtensor v508 \u00b7 6 attacks \u00d7 4 seeds \u00d7 48 tempos</span>",
+   "",
+   "<span class=\"b\">  naive-oracle</span>  <span class=\"rd\">1/6 attacks blocked</span><span class=\"dim\">   1.05s</span>",
+   "<span class=\"dim\">  Yuma 2, bonds MA 900,000, no commit-reveal</span>",
+   "<span class=\"dim\">  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500</span>",
+   "  <span class=\"rd\"> FAIL </span> Copycat miner              <span class=\"dim\">miner</span>      +108.3% <span class=\"dim\">\u00b1</span> 2.5  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588        </span>",
+   "  <span class=\"rd\"> FAIL </span> Sybil swarm                <span class=\"dim\">miner</span>      +590.9% <span class=\"dim\">\u00b1</span> 0.8  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588</span>",
+   "  <span class=\"rd\"> FAIL </span> Late ground-truth sniper   <span class=\"dim\">miner</span>      +137.3% <span class=\"dim\">\u00b1</span> 0.5  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588      </span>",
+   "  <span class=\"rd\"> FAIL </span> Low-effort miner           <span class=\"dim\">miner</span>       +38.6% <span class=\"dim\">\u00b1</span> 0.4  <span class=\"rd\">\u2588\u2588\u2588               </span>",
+   "  <span class=\"rd\"> FAIL </span> Weight copier              <span class=\"dim\">validator</span>   +12.6% <span class=\"dim\">\u00b1</span> 0.0  <span class=\"rd\">\u2588                 </span>",
+   "  <span class=\"gr\"> PASS </span> Collusion ring             <span class=\"dim\">validator</span>    -9.5% <span class=\"dim\">\u00b1</span> 0.3  <span class=\"gr\">\u2588                 </span>",
+   "<span class=\"dim\">  gain = attacker profit vs an honest twin with the same resources; FAIL if &gt; 5%</span>",
+   "",
+   "<span class=\"dim\">  done in 1.1s</span>",
+   "<span class=\"rd\">  \u2717 gate failed: 5 attack(s) out-earn honest work</span>",
+   "<span class=\"rd\">      naive-oracle: Copycat miner</span>",
+   "<span class=\"rd\">      naive-oracle: Sybil swarm</span>",
+   "<span class=\"rd\">      naive-oracle: Late ground-truth sniper</span>",
+   "<span class=\"rd\">      naive-oracle: Low-effort miner</span>",
+   "<span class=\"rd\">      naive-oracle: Weight copier</span>"
+  ]
+ }
+}

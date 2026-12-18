@@ -35,7 +35,7 @@ V_HONEST, V_COPIER, V_COLLUDER = "honest", "copier", "colluder"
 class SimConfig:
     epochs: int = 48
     warmup: int = 8
-    seeds: int = 3
+    seeds: int = 4
     rounds_per_epoch: int = 8
     validators: int = 8
     miners: int = 24

@@ -32,7 +32,7 @@
    "commit_reveal_answers": false,
    "passed": 1,
    "total": 6,
-   "seconds": 1.05,
+   "seconds": 1.18,
    "attacks": [
     {
      "id": "copycat",
@@ -949,7 +949,7 @@
    "commit_reveal_answers": false,
    "passed": 2,
    "total": 6,
-   "seconds": 1.09,
+   "seconds": 1.21,
    "attacks": [
     {
      "id": "copycat",
@@ -1866,7 +1866,7 @@
    "commit_reveal_answers": true,
    "passed": 6,
    "total": 6,
-   "seconds": 1.98,
+   "seconds": 2.11,
    "attacks": [
     {
      "id": "copycat",
