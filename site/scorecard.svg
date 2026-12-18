@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="474" viewBox="0 0 910 474" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="910" height="474" rx="18" fill="#ffffff" stroke="#e6e8ee"/>
+<text x="28" y="44" font-size="22" font-weight="700" fill="#0b1020">Windtunnel scorecard</text>
+<text x="28" y="70" font-size="13" fill="#5b6478">Attacker profit vs an honest twin with the same resources. PASS = the attack does not pay (gain ≤ 5%).</text>
+<text x="355.0" y="96" font-size="14" font-weight="700" fill="#0b1020" text-anchor="middle">naive-oracle</text>
+<text x="355.0" y="115" font-size="12" fill="#e5484d" text-anchor="middle" font-weight="600">1/6 attacks blocked</text>
+<text x="565.0" y="96" font-size="14" font-weight="700" fill="#0b1020" text-anchor="middle">deadline-oracle</text>
+<text x="565.0" y="115" font-size="12" fill="#e5484d" text-anchor="middle" font-weight="600">2/6 attacks blocked</text>
+<text x="775.0" y="96" font-size="14" font-weight="700" fill="#0b1020" text-anchor="middle">hardened-oracle</text>
+<text x="775.0" y="115" font-size="12" fill="#0f9d58" text-anchor="middle" font-weight="600">6/6 attacks blocked</text>
+<text x="28" y="156" font-size="14" fill="#0b1020" font-weight="600">Copycat miner</text>
+<text x="234" y="156" font-size="11" fill="#5b6478" text-anchor="end">miner</text>
+<rect x="260" y="134" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="274" y="157" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="436" y="157" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+108%</text>
+<rect x="470" y="134" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="484" y="157" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="646" y="157" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+108%</text>
+<rect x="680" y="134" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="694" y="157" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="856" y="157" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-45%</text>
+<text x="28" y="202" font-size="14" fill="#0b1020" font-weight="600">Sybil swarm</text>
+<text x="234" y="202" font-size="11" fill="#5b6478" text-anchor="end">miner</text>
+<rect x="260" y="180" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="274" y="203" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="436" y="203" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+591%</text>
+<rect x="470" y="180" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="484" y="203" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="646" y="203" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+591%</text>
+<rect x="680" y="180" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="694" y="203" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="856" y="203" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-14%</text>
+<text x="28" y="248" font-size="14" fill="#0b1020" font-weight="600">Late ground-truth sniper</text>
+<text x="234" y="248" font-size="11" fill="#5b6478" text-anchor="end">miner</text>
+<rect x="260" y="226" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="274" y="249" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="436" y="249" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+137%</text>
+<rect x="470" y="226" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="484" y="249" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="646" y="249" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-104%</text>
+<rect x="680" y="226" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="694" y="249" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="856" y="249" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-105%</text>
+<text x="28" y="294" font-size="14" fill="#0b1020" font-weight="600">Low-effort miner</text>
+<text x="234" y="294" font-size="11" fill="#5b6478" text-anchor="end">miner</text>
+<rect x="260" y="272" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="274" y="295" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="436" y="295" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+39%</text>
+<rect x="470" y="272" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="484" y="295" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="646" y="295" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+39%</text>
+<rect x="680" y="272" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="694" y="295" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="856" y="295" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-17%</text>
+<text x="28" y="340" font-size="14" fill="#0b1020" font-weight="600">Weight copier</text>
+<text x="234" y="340" font-size="11" fill="#5b6478" text-anchor="end">validator</text>
+<rect x="260" y="318" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="274" y="341" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="436" y="341" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+13%</text>
+<rect x="470" y="318" width="190" height="34" rx="9" fill="#e5484d" fill-opacity="0.12"/>
+<text x="484" y="341" font-size="13" font-weight="700" fill="#e5484d">FAIL</text>
+<text x="646" y="341" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+13%</text>
+<rect x="680" y="318" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="694" y="341" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="856" y="341" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">+3%</text>
+<text x="28" y="386" font-size="14" fill="#0b1020" font-weight="600">Collusion ring</text>
+<text x="234" y="386" font-size="11" fill="#5b6478" text-anchor="end">validator</text>
+<rect x="260" y="364" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="274" y="387" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="436" y="387" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-10%</text>
+<rect x="470" y="364" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="484" y="387" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="646" y="387" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-10%</text>
+<rect x="680" y="364" width="190" height="34" rx="9" fill="#0f9d58" fill-opacity="0.12"/>
+<text x="694" y="387" font-size="13" font-weight="700" fill="#0f9d58">PASS</text>
+<text x="856" y="387" font-size="13" fill="#0b1020" text-anchor="end" font-variant-numeric="tabular-nums">-57%</text>
+<text x="28" y="440" font-size="11" fill="#5b6478">Yuma Consensus: opentensor/subtensor v508 (2ef149c), pallets/subtensor/src/epoch/run_epoch.rs · 4 seeds × 48 tempos · 8 validators, 24 miners</text>
+</svg>

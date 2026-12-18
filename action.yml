@@ -1,0 +1,33 @@
+name: Windtunnel incentive gate
+description: Fail the build if any attack out-earns honest work against your Bittensor incentive mechanism.
+branding:
+  icon: shield
+  color: green
+inputs:
+  mechanism:
+    description: "file.py:ClassName of your Mechanism subclass"
+    required: true
+  config:
+    description: "optional windtunnel.toml"
+    required: false
+    default: ""
+  tolerance:
+    description: "max allowed gain over the honest twin (0.05 = 5%)"
+    required: false
+    default: "0.05"
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        WT_MECH: ${{ inputs.mechanism }}
+        WT_CONFIG: ${{ inputs.config }}
+        WT_TOL: ${{ inputs.tolerance }}
+        WT_PATH: ${{ github.action_path }}
+      run: |
+        args=(ci "$WT_MECH" --tolerance "$WT_TOL" -o windtunnel-report)
+        if [ -n "$WT_CONFIG" ]; then args+=(-c "$WT_CONFIG"); fi
+        uvx --from "$WT_PATH" windtunnel "${args[@]}"

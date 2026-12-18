@@ -1,0 +1,28 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+      - name: Yuma fidelity (subtensor v508 test vectors)
+        run: uv run windtunnel verify
+      - name: Gate the hardened example (dogfooding the CI mode)
+        run: uv run windtunnel ci examples/mechanisms/hardened.py:HardenedOracle -o out
+      - name: The vulnerable example must be caught
+        run: |
+          if uv run windtunnel ci examples/mechanisms/naive.py:NaiveOracle --seeds 2; then
+            echo "naive mechanism should have failed the gate"; exit 1
+          fi

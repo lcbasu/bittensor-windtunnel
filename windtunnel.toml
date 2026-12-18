@@ -1,0 +1,22 @@
+# windtunnel run -c windtunnel.toml -o site
+[sim]
+epochs = 48
+warmup = 8
+seeds = 4
+rounds_per_epoch = 8
+validators = 8
+miners = 24
+tolerance = 0.05
+# operating cost per tempo, as a share of one tempo's total emission
+miner_cost = 0.008
+validator_cost = 0.005
+registration_cost = 0.0005
+
+[[mechanism]]
+spec = "examples/mechanisms/naive.py:NaiveOracle"
+
+[[mechanism]]
+spec = "examples/mechanisms/deadline.py:DeadlineOracle"
+
+[[mechanism]]
+spec = "examples/mechanisms/hardened.py:HardenedOracle"
