@@ -1,0 +1,56 @@
+[project]
+name = "bittensor-windtunnel"
+version = "0.1.0"
+description = "Attack-test a Bittensor subnet's incentive mechanism offline, against a faithful Yuma Consensus port, before mainnet does."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lokesh Basu" }]
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26"]
+keywords = ["bittensor", "yuma-consensus", "incentive-mechanism", "simulation", "security"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Repository = "https://github.com/lcbasu/bittensor-windtunnel"
+
+[project.scripts]
+windtunnel = "windtunnel.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/windtunnel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/windtunnel"]
+
+[[tool.mypy.overrides]]
+module = ["tomllib"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/windtunnel/report.py" = ["E501"]

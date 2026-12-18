@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+out/
+film/node_modules/
+film/out/frames/
+film/out/chunks/
+film/out/*.wav
+film/out/raw/
+.DS_Store
+.env*
+.wrangler/
