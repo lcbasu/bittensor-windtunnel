@@ -11,8 +11,19 @@
     hook: [0, 8.5], attacks: [8.5, 19.5], how: [19.5, 31], verify: [31, 42], naive: [42, 62],
     viewer: [62, 87], fix: [87, 103], ci: [103, 119], close: [119, 129],
   };
-  const TOTAL = 129;
-  window.TIMELINE = { total: TOTAL, scenes: S };
+  // v2 re-cut: a new 9.75 s hook leads with the strongest number, the original scenes follow
+  // 1.5 s later than in v1, and a new real-subnet scene sits before the close.
+  const SHIFT = 1.5, HOOK_END = 9.75, REAL = [120.5, 142.5], CLOSE_SHIFT = 23.5;
+  const TOTAL = 152.5;
+  window.TIMELINE = { total: TOTAL, scenes: S, shift: SHIFT, real: REAL };
+  const CAPS2 = [
+    [0.9, 4.9, "One model on four hotkeys earns <b>+591%</b> more than honest work."],
+    [5.1, 9.5, "Windtunnel catches it offline. The hardened subnet <b>blocks it</b>."],
+    [121.6, 127.4, "New: <b>windtunnel import</b> reads a live subnet. Read-only: no wallet, no keys."],
+    [127.4, 132.4, "From on-chain weights, the Yuma port reproduces on-chain incentive: <b>r = 1.000</b>."],
+    [132.8, 137.4, "Three live subnets: the weight copier's edge shrinks as the reveal period grows."],
+    [137.7, 142.2, "A stress test of chain parameters under modelled attacks, not a verdict on any subnet."],
+  ];
 
   const CAPS = [
     [10.3, 19.1, "Copycats, Sybil swarms, snipers and weight copiers drain honest emission."],
@@ -105,12 +116,12 @@
   }
 
   // ---------- seek ----------
-  window.seek = function (t) {
+  function seekOld(t, tb) {
     // background
-    css($("glow1"), { left: 900 + Math.sin(t * 0.13) * 260 - 550 + "px", top: 200 + Math.cos(t * 0.11) * 160 - 550 + "px" });
-    css($("glow2"), { left: 1300 + Math.cos(t * 0.09) * 300 - 450 + "px", top: 700 + Math.sin(t * 0.12) * 140 - 450 + "px" });
+    css($("glow1"), { left: 900 + Math.sin(tb * 0.13) * 260 - 550 + "px", top: 200 + Math.cos(tb * 0.11) * 160 - 550 + "px" });
+    css($("glow2"), { left: 1300 + Math.cos(tb * 0.09) * 300 - 450 + "px", top: 700 + Math.sin(tb * 0.12) * 140 - 450 + "px" });
     const sOp = t < S.verify[0] || t > S.close[0] ? 1 : 0.35;
-    for (const s of STREAMS) { const x = ((s.x0 + s.v * t) % 2600) - 400; css(s.el, { left: x + "px", top: s.y + "px", width: s.w + "px", opacity: s.o * sOp }); }
+    for (const s of STREAMS) { const x = ((s.x0 + s.v * tb) % 2600) - 400; css(s.el, { left: x + "px", top: s.y + "px", width: s.w + "px", opacity: s.o * sOp }); }
 
     for (const id in S) {
       const [a, b] = S[id];
@@ -157,6 +168,42 @@
     if (cap) { $("capt").innerHTML = cap[2]; const o = clamp((t - cap[0] + 0.25) / 0.3) * clamp((cap[1] + 0.25 - t) / 0.3);
       css($("cap"), { opacity: o, transform: `translateY(${(1 - o) * 12}px)` }); }
     else css($("cap"), { opacity: 0 });
+  }
+
+  function sceneOp(t, a, b) { return clamp((t - a + 0.25) / 0.5) * clamp((b + 0.25 - t) / 0.5); }
+  function show(el, op) { el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden"; }
+  let lastScroll = -1;
+  window.seek = function (t) {
+    // map film time to the v1 timeline the original scenes were authored against
+    let u;
+    if (t < HOOK_END) u = -10;
+    else if (t < REAL[0]) u = t - SHIFT;
+    else if (t < REAL[1]) u = 1000;  // every v1 scene hidden
+    else u = t - CLOSE_SHIFT;
+    seekOld(u, t);
+    // hook v2
+    const hop = clamp(t / 0.3) * clamp((HOOK_END + 0.2 - t) / 0.45);
+    show($("s-hook2"), hop);
+    rise($("h2-k"), t, 0.05, 0.5, 16); rise($("h2-a"), t, 0.35, 0.55, 40); rise($("h2-b"), t, 3.4, 0.6, 40); rise($("h2-c"), t, 6.0, 0.7);
+    { const p = ease((t - 0.45) / 0.8); $("h2-num").textContent = "+" + Math.round(591 * p) + "%"; }
+    // real subnets
+    const rop = sceneOp(t, REAL[0], REAL[1]);
+    show($("s-real"), rop);
+    if (rop > 0) {
+            if (t < 126.8) term($("t-real"), T.import, REAL[0] + 0.6, t, { delay: 1.6, step: 0.35, cps: 28 });
+      else term($("t-real"), T.verify_live, 126.9, t, { delay: 0.4, step: 0.2, cps: 90 });
+      const b = clamp((t - 132.6) / 0.5);
+      css($("real-k"), { opacity: Math.min(clamp((t - REAL[0] - 0.2) / 0.6), 1 - b) });
+      css($("real-browser"), { opacity: b, transform: `translateY(${(1 - b) * 30}px)` });
+      css($("real-term"), { opacity: 1 - b });
+      const w = $("subnets").contentWindow;
+      if (w && w.scrollTo) { const y = Math.round(clamp((t - 133.6) / 6.5) * 640); if (y !== lastScroll) { w.scrollTo(0, y); lastScroll = y; } }
+    }
+    // v2 captions override when a v2 scene is on screen
+    let cap = null;
+    for (const c of CAPS2) if (t >= c[0] - 0.25 && t <= c[1] + 0.25) cap = c;
+    if (cap) { $("capt").innerHTML = cap[2]; const o = clamp((t - cap[0] + 0.25) / 0.3) * clamp((cap[1] + 0.25 - t) / 0.3);
+      css($("cap"), { opacity: o, transform: `translateY(${(1 - o) * 12}px)` }); }
   };
   window.seek(0);
 })();

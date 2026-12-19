@@ -1,6 +1,6 @@
 """Royalty-free background score, synthesized from scratch with numpy (no samples, no services).
 
-    uv run python film/music.py   ->  film/out/score.wav  (129 s, 48 kHz stereo)
+    uv run python film/music.py   ->  film/out/score.wav  (152.5 s, 48 kHz stereo)
 
 Bright, hopeful electronic bed in D major: pad + plucked arpeggio + soft kick/hat, building at the
 "run" scene and resolving on the close.
@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 48_000
-TOTAL = 129.0
+TOTAL = 152.5
 BPM = 112
 BEAT = 60 / BPM
 BAR = 4 * BEAT
@@ -76,7 +76,7 @@ def bass(m: float, d: float) -> np.ndarray:
 
 # D  A  Bm  G  (I V vi IV), hopeful
 CH = [(50, [62, 66, 69, 74]), (45, [61, 64, 69, 73]), (47, [62, 66, 71, 74]), (43, [62, 67, 71, 74])]
-BUILD, DROP, OUTRO = 8.5, 42.0, 119.0
+BUILD, DROP, OUTRO = 1.0, 43.5, 142.5  # v2: the hook opens on the arpeggio
 nbars = int(TOTAL / BAR) + 1
 for b in range(nbars):
     s = b * BAR
