@@ -116,8 +116,62 @@ dividends (to ±2 u16 units / 1e-3).
 
 Weight setting follows the [subnet template](https://github.com/opentensor/bittensor-subnet-template)
 (`moving_average_alpha = 0.1`) and the u16 conversion of `convert_weights_and_uids_for_emit` in
-the [bittensor SDK](https://github.com/opentensor/bittensor) v10.5.0. Windtunnel does not depend
+the [bittensor SDK](https://github.com/opentensor/bittensor) v10.5.0. The simulator does not depend
 on the SDK or a chain: everything runs locally, offline, in seconds, with no wallet, TAO or API key.
+Only the optional `windtunnel import` uses the SDK, read-only.
+
+## Real subnets: `windtunnel import`
+
+Read a live subnet into a scenario, then run your reward logic against its real chain settings,
+stake distribution and miner set. Read-only: public RPC, no wallet, no keys, no signing.
+
+```bash
+uv sync --extra chain                         # optional extra: the bittensor SDK (~115 MB), core stays numpy-only
+uv run windtunnel import --netuid 64          # [--network finney|test|ws://...]  -> scenarios/sn64-finney.json
+uv run windtunnel run --scenario scenarios/sn64-finney.json my_subnet.py:MySubnet
+uv run windtunnel verify --scenario scenarios/*.json    # Yuma port vs on-chain incentive, offline
+uv run windtunnel stress scenarios/*.json -o site/subnets   # 6 attacks + commit-reveal sweep, report page
+```
+
+`import` pulls the subnet's hyperparameters (Yuma version, liquid alpha, kappa, bonds moving
+average, commit-reveal and reveal period, max validators), the metagraph (stake, validator
+permits, last update, incentive, dividends) and the weight matrix, and caches them as a JSON
+snapshot. A cached snapshot is reused unless you pass `--refresh`, so tests and CI never touch
+the network. The scenario replaces the mechanism's `ChainConfig` with the subnet's own, uses the
+real stake shares of the validators that set weights inside the activity cutoff, gives the
+attacker and its twin the median real stake, and orders miner quality by the real consensus
+ranking (the owner's uid, commonly used to burn emission, is excluded).
+
+**Live-data fidelity.** Incentive depends only on weights, stake, permits and kappa, so one epoch
+of the port on a snapshot should reproduce what the chain reports. On the three committed
+snapshots it does: Pearson r = 1.0000 (SN64, SN8) and 0.9999 (SN106) over every paid uid.
+
+**Results** (live at **https://bittensor-windtunnel.pages.dev/subnets/**, snapshots from finney
+block 9,755,127 on 19 Dec 2026, reward held at the hardened reference validator, 8 seeds):
+
+| Subnet | Chain | Attacks within 5% | Weight copier edge: current → reveal period of 8 tempos |
+|---|---|---|---|
+| SN64 Chutes | Yuma 2, no commit-reveal | 5/6 | +17.1% → +4.5% |
+| SN8 Vanta | Yuma 2, commit-reveal 1 tempo | 5/6 | +12.8% → +4.6% |
+| SN106 Nodexo | Yuma 3 + liquid alpha, commit-reveal 1 tempo | 5/6 | +13.1% → +3.1% |
+
+This is a stress test of on-chain incentive parameters under modelled attacks, not a finding
+about any subnet's validator code (that runs off chain and is not imported). Costs and miner
+churn are modelled assumptions, and a longer reveal period also delays honest weights, so the
+sweep shows one side of a trade-off rather than a recommended setting.
+
+## How Windtunnel relates to existing Yuma tools
+
+| Tool | What it is best at | How Windtunnel differs |
+|---|---|---|
+| [subtensor epoch tests](https://github.com/opentensor/subtensor/tree/main/pallets/subtensor/src/tests) (Opentensor) | The ground truth: Rust unit tests of the real epoch. | Windtunnel replays two of them (`windtunnel verify`) and treats them as its oracle. |
+| [yuma-simulation](https://github.com/bittensor-church/yuma-simulation) (Reef Technologies) | Comparing Yuma variants (Yuma 1, 2, 2B, 2C, 3, 3 + liquid alpha) side by side on synthetic cases and archived real metagraphs, with dividend charts and a "shifted validator" mode for delayed weight commits. Torch-based. | Windtunnel does not compare Yuma variants; it plugs *your* reward function into a population of adversarial miners and validators, compares each attacker with an honest twin, and fails CI when an attack pays. numpy-only core. |
+| [bittensor SDK](https://github.com/opentensor/bittensor) (Opentensor) | Reading and writing the chain. | Windtunnel uses it, read-only, for `import`, and mirrors its weight u16 conversion. |
+
+If you want to know how bonds and dividends behave under a Yuma variant, use yuma-simulation. If
+you want to know whether a change to your validator code or chain settings lets an attack
+out-earn honest work, before you merge it, use Windtunnel. They answer different questions and
+work well together.
 
 ## Model and limits (read before trusting a PASS)
 
@@ -128,6 +182,8 @@ on the SDK or a chain: everything runs locally, offline, in seconds, with no wal
 - Commit-reveal is modelled as the copier seeing weights `reveal_period` tempos late.
 - Costs are assumptions you set in `windtunnel.toml` (shares of one tempo's emission). A PASS
   means "does not pay under these assumptions", not "impossible".
+- Real-subnet scenarios import chain parameters, stake and weights, not the subnet's reward code,
+  and do not model miner churn from data (15% of miners change quality per tempo, as elsewhere).
 - Attacks not yet in the library: jittered Sybils (one model, slightly different answers per
   hotkey, which only registration cost can price out), stake-shifting cartels, bond sniping.
 
@@ -140,6 +196,10 @@ src/windtunnel/sim.py         population, tasks, scoring, weight setting, accoun
 src/windtunnel/attacks.py     the attack library (attacker + honest twin builders)
 src/windtunnel/scorecard.py   seeds, gains, verdicts
 src/windtunnel/report.py      report.json, scorecard.svg, index.html viewer, CI summary
+src/windtunnel/chain.py       read-only subnet import, snapshots, scenarios, live-data replay
+src/windtunnel/stress.py      real-subnet stress report (site/subnets)
+src/windtunnel/reference.py   hardened reference reward used for real-subnet runs
+scenarios/                    cached finney snapshots (SN8, SN64, SN106) used by tests and CI
 examples/mechanisms/          naive, deadline, hardened
 action.yml                    reusable GitHub Action
 ```
@@ -153,9 +213,10 @@ uv sync && uv run pytest && uv run ruff check . && uv run mypy
 ## Demo film
 
 `film/` renders the demo video from HTML scenes: `film/capture.py` records the real CLI output,
-`film/render.cjs` (Playwright + headless Chrome + ffmpeg) captures every frame including the live
-viewer, and `film/music.py` synthesizes the background score with numpy. No voice-over, no
-external services.
+`film/render.cjs` (Playwright's bundled headless Chromium + ffmpeg) captures every frame including
+the live viewer, and `film/music.py` synthesizes the background score with numpy. Captions only,
+no voice-over, no external services. The v2 cut (2:32) opens on the strongest result (Sybils +591%
+on the naive example, blocked on the hardened one) and adds the real-subnet scene.
 
 ## Provenance
 

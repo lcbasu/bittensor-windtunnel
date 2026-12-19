@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import math
 import time
 from dataclasses import asdict, dataclass, field
@@ -10,6 +11,7 @@ from typing import Any
 import numpy as np
 
 from windtunnel.attacks import Attack
+from windtunnel.chain import Scenario
 from windtunnel.mechanism import Mechanism
 from windtunnel.sim import SimConfig, base_population, run_once
 
@@ -42,6 +44,7 @@ class MechanismReport:
     total: int
     seconds: float
     attacks: list[AttackResult] = field(default_factory=list)
+    scenario: dict[str, Any] | None = None
 
     @property
     def ok(self) -> bool:
@@ -53,15 +56,27 @@ def _clean(xs: np.ndarray) -> list[float]:
 
 
 def evaluate(
-    mech: Mechanism, spec: str, attacks: list[Attack], cfg: SimConfig, seed0: int = 7
+    mech: Mechanism,
+    spec: str,
+    attacks: list[Attack],
+    cfg: SimConfig,
+    seed0: int = 7,
+    scenario: Scenario | None = None,
 ) -> MechanismReport:
+    """Run every attack. With a ``scenario`` (a real subnet), its chain hyperparameters replace
+    ``mech.chain`` and its real stake and miner ranking replace the synthetic crowd."""
     t0 = time.perf_counter()
+    if scenario is not None:
+        mech = copy.copy(mech)
+        mech.chain = scenario.chain
+        cfg = scenario.sim_config(cfg)
     results: list[AttackResult] = []
     for atk in attacks:
         gains, ap, tp, av, tv = [], [], [], [], []
         seeds = [seed0 + 1000 * k for k in range(cfg.seeds)]
         for s in seeds:
-            pop = base_population(cfg, np.random.default_rng(s))
+            rng = np.random.default_rng(s)
+            pop = scenario.population(cfg, rng) if scenario else base_population(cfg, rng)
             atk.build(pop, cfg)
             tr = run_once(mech, pop, cfg, s + 1)
             w = slice(cfg.warmup, cfg.epochs)
@@ -104,6 +119,17 @@ def evaluate(
         total=len(results),
         seconds=round(time.perf_counter() - t0, 2),
         attacks=results,
+        scenario=None
+        if scenario is None
+        else {
+            "label": scenario.label,
+            "netuid": scenario.netuid,
+            "network": scenario.network,
+            "block": scenario.block,
+            "attacker_stake": round(scenario.attacker_stake, 4),
+            "summary": scenario.describe(),
+            **scenario.notes,
+        },
     )
 
 

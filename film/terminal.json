@@ -15,7 +15,7 @@
   "lines": [
    "<span class=\"cy\">  windtunnel</span><span class=\"dim\"> 0.1.0 \u00b7 Yuma Consensus port of subtensor v508 \u00b7 6 attacks \u00d7 4 seeds \u00d7 48 tempos</span>",
    "",
-   "<span class=\"b\">  naive-oracle</span>  <span class=\"rd\">1/6 attacks blocked</span><span class=\"dim\">   1.03s</span>",
+   "<span class=\"b\">  naive-oracle</span>  <span class=\"rd\">1/6 attacks blocked</span><span class=\"dim\">   2.99s</span>",
    "<span class=\"dim\">  Yuma 2, bonds MA 900,000, no commit-reveal</span>",
    "<span class=\"dim\">  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500</span>",
    "  <span class=\"rd\"> FAIL </span> Copycat miner              <span class=\"dim\">miner</span>      +108.3% <span class=\"dim\">\u00b1</span> 2.5  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588        </span>",
@@ -26,7 +26,7 @@
    "  <span class=\"gr\"> PASS </span> Collusion ring             <span class=\"dim\">validator</span>    -9.5% <span class=\"dim\">\u00b1</span> 0.3  <span class=\"gr\">\u2588                 </span>",
    "<span class=\"dim\">  gain = attacker profit vs an honest twin with the same resources; FAIL if &gt; 5%</span>",
    "",
-   "<span class=\"dim\">  done in 1.0s</span>"
+   "<span class=\"dim\">  done in 3.0s</span>"
   ]
  },
  "ci_hard": {
@@ -35,7 +35,7 @@
   "lines": [
    "<span class=\"cy\">  windtunnel</span><span class=\"dim\"> 0.1.0 \u00b7 Yuma Consensus port of subtensor v508 \u00b7 6 attacks \u00d7 4 seeds \u00d7 48 tempos</span>",
    "",
-   "<span class=\"b\">  hardened-oracle</span>  <span class=\"gr\">6/6 attacks blocked</span><span class=\"dim\">   1.98s</span>",
+   "<span class=\"b\">  hardened-oracle</span>  <span class=\"gr\">6/6 attacks blocked</span><span class=\"dim\">   3.56s</span>",
    "<span class=\"dim\">  Yuma 3, liquid alpha, bonds MA 900,000, commit-reveal 6 tempos \u00b7 commit-reveal answers</span>",
    "<span class=\"dim\">  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500</span>",
    "  <span class=\"gr\"> PASS </span> Copycat miner              <span class=\"dim\">miner</span>       -44.5% <span class=\"dim\">\u00b1</span> 0.8  <span class=\"gr\">\u2588\u2588\u2588\u2588              </span>",
@@ -46,7 +46,7 @@
    "  <span class=\"gr\"> PASS </span> Collusion ring             <span class=\"dim\">validator</span>   -57.0% <span class=\"dim\">\u00b1</span> 0.2  <span class=\"gr\">\u2588\u2588\u2588\u2588\u2588             </span>",
    "<span class=\"dim\">  gain = attacker profit vs an honest twin with the same resources; FAIL if &gt; 5%</span>",
    "",
-   "<span class=\"dim\">  done in 2.0s</span>",
+   "<span class=\"dim\">  done in 3.6s</span>",
    "<span class=\"gr\">  \u2713 gate passed: no attack out-earns honest work</span>"
   ]
  },
@@ -56,7 +56,7 @@
   "lines": [
    "<span class=\"cy\">  windtunnel</span><span class=\"dim\"> 0.1.0 \u00b7 Yuma Consensus port of subtensor v508 \u00b7 6 attacks \u00d7 4 seeds \u00d7 48 tempos</span>",
    "",
-   "<span class=\"b\">  naive-oracle</span>  <span class=\"rd\">1/6 attacks blocked</span><span class=\"dim\">   1.05s</span>",
+   "<span class=\"b\">  naive-oracle</span>  <span class=\"rd\">1/6 attacks blocked</span><span class=\"dim\">   1.79s</span>",
    "<span class=\"dim\">  Yuma 2, bonds MA 900,000, no commit-reveal</span>",
    "<span class=\"dim\">  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500</span>",
    "  <span class=\"rd\"> FAIL </span> Copycat miner              <span class=\"dim\">miner</span>      +108.3% <span class=\"dim\">\u00b1</span> 2.5  <span class=\"rd\">\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588        </span>",
@@ -67,13 +67,38 @@
    "  <span class=\"gr\"> PASS </span> Collusion ring             <span class=\"dim\">validator</span>    -9.5% <span class=\"dim\">\u00b1</span> 0.3  <span class=\"gr\">\u2588                 </span>",
    "<span class=\"dim\">  gain = attacker profit vs an honest twin with the same resources; FAIL if &gt; 5%</span>",
    "",
-   "<span class=\"dim\">  done in 1.1s</span>",
+   "<span class=\"dim\">  done in 1.8s</span>",
    "<span class=\"rd\">  \u2717 gate failed: 5 attack(s) out-earn honest work</span>",
    "<span class=\"rd\">      naive-oracle: Copycat miner</span>",
    "<span class=\"rd\">      naive-oracle: Sybil swarm</span>",
    "<span class=\"rd\">      naive-oracle: Late ground-truth sniper</span>",
    "<span class=\"rd\">      naive-oracle: Low-effort miner</span>",
    "<span class=\"rd\">      naive-oracle: Weight copier</span>"
+  ]
+ },
+ "import": {
+  "cmd": "windtunnel import --netuid 64",
+  "exit": 0,
+  "lines": [
+   "<span class=\"cy\">  windtunnel import</span><span class=\"dim\"> \u00b7 SN64 on finney, read-only (no wallet)</span>",
+   "<span class=\"dim\">  wrote scenarios/sn64-finney.json</span>",
+   "  <span class=\"b\">SN64 Chutes</span>  <span class=\"dim\">13 weight-setting validators (largest 29% of stake), 15 miners; Yuma 2, bonds MA 900,000, no commit-reveal</span>",
+   "  Yuma port vs on-chain incentive: r = 1.0000, max |\u0394| = 0.0000 over 15 uids",
+   "<span class=\"dim\">  next: windtunnel run --scenario scenarios/sn64-finney.json   (or: windtunnel stress scenarios/sn64-finney.json -o out)</span>"
+  ]
+ },
+ "verify_live": {
+  "cmd": "windtunnel verify --scenario scenarios/sn64-finney.json scenarios/sn8-finney.json scenarios/sn106-finney.json",
+  "exit": 0,
+  "lines": [
+   "<span class=\"cy\">  windtunnel verify</span><span class=\"dim\"> \u00b7 replaying opentensor/subtensor v508 pallets/subtensor/src/tests/epoch.rs</span>",
+   "  <span class=\"gr\"> MATCH </span> test_bonds                       <span class=\"dim\">Yuma 2, bonds penalty 1, 8 epochs</span>  <span class=\"dim\">14 assertions</span>",
+   "  <span class=\"gr\"> MATCH </span> test_yuma_3_kappa_moves_first    <span class=\"dim\">Yuma 3 + liquid alpha, 6 epochs</span>  <span class=\"dim\">12 assertions</span>",
+   "<span class=\"gr\">  \u2713 Yuma port reproduces subtensor&#x27;s epoch test vectors</span>",
+   "<span class=\"cy\">  live data</span><span class=\"dim\"> \u00b7 on-chain weights + stake through the port vs on-chain incentive</span>",
+   "  <span class=\"gr\"> MATCH </span> SN64 Chutes @ 9,755,127          r = 1.0000, max |\u0394| = 0.0000, 15 uids<span class=\"dim\"> (top uid matches)</span>",
+   "  <span class=\"gr\"> MATCH </span> SN8 Vanta @ 9,755,128            r = 1.0000, max |\u0394| = 0.0012, 99 uids<span class=\"dim\"> (top uid matches)</span>",
+   "  <span class=\"gr\"> MATCH </span> SN106 Nodexo @ 9,755,128         r = 0.9999, max |\u0394| = 0.0036, 8 uids<span class=\"dim\"> (top uid matches)</span>"
   ]
  }
 }

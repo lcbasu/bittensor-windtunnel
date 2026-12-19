@@ -1,6 +1,7 @@
 // Render film.html to video: node film/render.cjs [fps] [scale] [from] [to]
 // Serves the repo over http (so the viewer iframe is same-origin), seeks every frame,
 // grabs the compositor surface over CDP and pipes PNGs into ffmpeg. Output: film/out/picture.mp4
+// Mux: ffmpeg -i film/out/picture.mp4 -i film/out/score.wav -c:v copy -c:a aac -b:a 192k -shortest out.mp4
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const http = require("http");
@@ -16,7 +17,8 @@ const server = http.createServer((req, res) => {
 });
 (async () => {
   await new Promise((r) => server.listen(8765, "127.0.0.1", r));
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  // Playwright's bundled Chromium by default; CHANNEL=chrome to use an installed Chrome instead.
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {}) });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: SCALE });
   await page.goto("http://127.0.0.1:8765/film/film.html", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);

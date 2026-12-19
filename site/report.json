@@ -32,7 +32,7 @@
    "commit_reveal_answers": false,
    "passed": 1,
    "total": 6,
-   "seconds": 1.18,
+   "seconds": 3.54,
    "attacks": [
     {
      "id": "copycat",
@@ -939,6 +939,7 @@
      ]
     }
    ],
+   "scenario": null,
    "ok": false
   },
   {
@@ -949,7 +950,7 @@
    "commit_reveal_answers": false,
    "passed": 2,
    "total": 6,
-   "seconds": 1.21,
+   "seconds": 4.18,
    "attacks": [
     {
      "id": "copycat",
@@ -1856,6 +1857,7 @@
      ]
     }
    ],
+   "scenario": null,
    "ok": false
   },
   {
@@ -1866,7 +1868,7 @@
    "commit_reveal_answers": true,
    "passed": 6,
    "total": 6,
-   "seconds": 2.11,
+   "seconds": 5.9,
    "attacks": [
     {
      "id": "copycat",
@@ -2773,6 +2775,7 @@
      ]
     }
    ],
+   "scenario": null,
    "ok": true
   }
  ]

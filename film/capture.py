@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,12 @@ SESSIONS = {
     "naive": "windtunnel run examples/mechanisms/naive.py:NaiveOracle",
     "ci_hard": "windtunnel ci examples/mechanisms/hardened.py:HardenedOracle",
     "ci_naive": "windtunnel ci examples/mechanisms/naive.py:NaiveOracle",
+    # real subnet: a fresh read-only read from finney in an empty folder (no cached snapshot)
+    "import": "windtunnel import --netuid 64",
+    "verify_live": "windtunnel verify --scenario scenarios/sn64-finney.json scenarios/sn8-finney.json "
+    "scenarios/sn106-finney.json",
 }
+FRESH = {"import"}  # sessions run in an empty temp folder
 
 
 def to_html(line: str) -> str:
@@ -39,8 +45,11 @@ def main() -> None:
     env = {**os.environ, "FORCE_COLOR": "1", "COLUMNS": "120"}
     env.pop("GITHUB_STEP_SUMMARY", None)
     data = {}
+    tmp = Path(tempfile.mkdtemp(prefix="wt-film-"))
     for key, cmd in SESSIONS.items():
-        p = subprocess.run(["uv", "run", *cmd.split()], cwd=ROOT, env=env, capture_output=True, text=True)
+        cwd = tmp if key in FRESH else ROOT
+        argv = ["uv", "run", "--project", str(ROOT), *cmd.split()]
+        p = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True)
         lines = p.stdout.rstrip("\n").split("\n")
         data[key] = {"cmd": cmd, "exit": p.returncode, "lines": [to_html(x) for x in lines]}
         print(key, "exit", p.returncode, len(lines), "lines")

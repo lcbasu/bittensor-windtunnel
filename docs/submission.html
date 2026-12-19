@@ -457,10 +457,11 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
     <tr><td>Project name</td><td>Windtunnel</td></tr>
     <tr><td>One-line</td><td>Attack-test your Bittensor incentive mechanism offline, before mainnet does.</td></tr>
     <tr><td>Track</td><td>Track 2: Developer Tools &amp; Infrastructure</td></tr>
-    <tr><td>Description</td><td>Windtunnel is an open-source wind tunnel for subnet incentive mechanisms. You plug in your validator's reward function; Windtunnel runs it inside a simulated subnet full of adversarial miners and validators (copycats, Sybil swarms, late ground-truth snipers, low-effort miners, weight copiers, collusion rings), feeds the weights through a faithful port of Yuma Consensus from subtensor v508, and reports which attacks out-earn an honest twin with the same resources. The Yuma port replays subtensor's own epoch tests and matches them. A CI mode and a GitHub Action turn the scorecard into a merge gate: no attack may out-earn honest work. Three example mechanisms show the loop: a naive subnet blocks 1 of 6 attacks, a one-line deadline patch blocks 2, the hardened version blocks all 6. Python, numpy only, no chain, no TAO, no API keys; a full run takes about five seconds.</td></tr>
+    <tr><td>Description</td><td>Windtunnel is an open-source wind tunnel for subnet incentive mechanisms. You plug in your validator's reward function; Windtunnel runs it inside a simulated subnet full of adversarial miners and validators (copycats, Sybil swarms, late ground-truth snipers, low-effort miners, weight copiers, collusion rings), feeds the weights through a faithful port of Yuma Consensus from subtensor v508, and reports which attacks out-earn an honest twin with the same resources. The Yuma port replays subtensor's own epoch tests and matches them. A CI mode and a GitHub Action turn the scorecard into a merge gate: no attack may out-earn honest work. Three example mechanisms show the loop: a naive subnet blocks 1 of 6 attacks, a one-line deadline patch blocks 2, the hardened version blocks all 6. Python, numpy only, no chain, no TAO, no API keys; a full run takes about five seconds. New: <code>windtunnel import</code> reads a live subnet read-only through the bittensor SDK (no wallet, no keys) and simulates it with its real hyperparameters, stake and miner set. From on-chain weights, the Yuma port reproduces on-chain incentive (r = 1.000 on SN8 and SN64, 0.9999 on SN106); a published stress test of those three subnets shows how the modelled weight copier's edge shrinks as the commit-reveal period grows.</td></tr>
+    <tr><td>Short description (≤300 chars)</td><td>Windtunnel attack-tests Bittensor incentive mechanisms offline: your reward code vs 6 attacks through a verified Yuma port, gated in CI. New: read-only import of live subnets (r=1.000 vs on-chain incentive) and stress tests of SN8, SN64, SN106. Naive Sybils earn +591%; hardened: blocked.</td></tr>
     <tr><td>GitHub</td><td><a href="https://github.com/lcbasu/bittensor-windtunnel">github.com/lcbasu/bittensor-windtunnel</a> (MIT)</td></tr>
     <tr><td>Live demo</td><td><a href="https://bittensor-windtunnel.pages.dev">bittensor-windtunnel.pages.dev</a></td></tr>
-    <tr><td>Demo video</td><td>YouTube link: pending upload · file: <span class="src">film/out/windtunnel-demo-1080p.mp4</span> (2:09)</td></tr>
+    <tr><td>Demo video</td><td>v1: <a href="https://youtu.be/vSmL9qGfSpY">youtu.be/vSmL9qGfSpY</a> · v2 re-cut (hook leads with +591% → blocked, adds real subnets): <span class="src">film/out/windtunnel-demo-v2-1080p.mp4</span> (2:32), upload pending</td></tr>
     <tr><td>Video title</td><td>Windtunnel: attack-test your Bittensor incentive mechanism before mainnet does</td></tr>
     <tr><td>Video description</td><td>Windtunnel runs a subnet's reward logic against six attacks (copycats, Sybil swarms, late-truth snipers, low-effort miners, weight copiers, collusion rings) through a faithful Yuma Consensus port (subtensor v508), and gates CI on "no attack out-earns honest work". Real CLI output and the live viewer. Open source, MIT: github.com/lcbasu/bittensor-windtunnel · bittensor-windtunnel.pages.dev · Bittensor Global Hackathon 2026, Track 2. Music synthesized from code.</td></tr>
     <tr><td>Team</td><td>Lokesh Basu (solo), Co-founder, Rivane · Bengaluru, India · GitHub lcbasu</td></tr>
@@ -475,6 +476,7 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
     <tr><td>Problem</td><td>Every subnet ships an incentive mechanism, and adversaries probe it from block one. Teams find the holes on mainnet, after emission has already gone to the wrong people.</td></tr>
     <tr><td>Product</td><td>Windtunnel: plug in your reward function, get a scorecard of which attacks pay, gate every merge on it.</td></tr>
     <tr><td>Proof</td><td>Naive example: Sybils earn +591%, snipers +137%, copycats +108%. Hardened example: 6 of 6 blocked. The tool even caught a flaw in our own first fix (near-duplicate merging let Sybils earn +52%).</td></tr>
+    <tr><td>Real subnets</td><td>Imported SN64, SN8 and SN106 read-only; the port reproduces their on-chain incentive (r ≥ 0.9999). Under the hardened reference reward, 5 of 6 modelled attacks stay within tolerance on each; the modelled weight copier's edge falls from +13–17% at today's settings to +3–5% at an 8-tempo reveal period.</td></tr>
     <tr><td>Insight</td><td>A 1-tempo commit-reveal still left weight copying at +12% in this subnet; Windtunnel showed a 6-tempo reveal brings it inside tolerance (+3%).</td></tr>
     <tr><td>Why trust it</td><td>Yuma port verified against subtensor's own epoch test vectors, run in CI.</td></tr>
     <tr><td>Ask</td><td>Become the standard pre-launch check for new subnets and for every incentive change.</td></tr>
@@ -514,14 +516,15 @@ flowchart LR
 
 <section id="judging">
   <h2>Judging fit</h2>
+  <p class="small">Track 2 (Developer Tools &amp; Infrastructure) criteria and weights.</p>
   <div class="tbl"><table>
-    <tr><th>Criterion</th><th>Weight</th><th>What Windtunnel shows</th></tr>
-    <tr><td>Incentive mechanism design</td><td>30%</td><td>Six attacks with equally resourced honest twins; finds which pay and by how much; drove the hardened design</td></tr>
-    <tr><td>Technical execution</td><td>25%</td><td>Yuma 2 and Yuma 3 + liquid alpha port matching subtensor tests; typed (mypy strict), 26 tests, CI green</td></tr>
-    <tr><td>Market relevance</td><td>15%</td><td>Every subnet team needs this before launch and on every incentive change</td></tr>
-    <tr><td>Suitability for Bittensor</td><td>10%</td><td>Built on Yuma, bonds, emissions, commit-reveal and the subnet template's scoring loop</td></tr>
-    <tr><td>Scalability</td><td>10%</td><td>Seconds per mechanism on a laptop; pluggable mechanisms, attacks and config</td></tr>
-    <tr><td>Go-to-market</td><td>10%</td><td>GitHub Action as the wedge, badge as the flywheel, audits as the business</td></tr>
+    <tr><th>Criterion</th><th>Weight</th><th>What Windtunnel shows</th><th>Evidence</th></tr>
+    <tr><td>Problem</td><td>10%</td><td>Subnet teams find incentive holes on mainnet, after emission is paid out. There is no pre-merge check for "does any attack out-earn honest work?"</td><td><span class="src">README intro; naive example: Sybils +591%</span></td></tr>
+    <tr><td>Utility</td><td>25%</td><td>One command scores a reward function against 6 attacks in about 5 s; <code>ci</code> and a GitHub Action gate merges; <code>import</code> reads a live subnet so teams test against their real chain settings, stake and miners; <code>stress</code> publishes a report</td><td><span class="src">cli.py; action.yml; bittensor-windtunnel.pages.dev/subnets</span></td></tr>
+    <tr><td>Technical</td><td>25%</td><td>Yuma 2 and Yuma 3 + liquid alpha port of subtensor v508, matching subtensor's own epoch tests, and reproducing on-chain incentive from on-chain weights on 3 live subnets (r = 1.0000, 1.0000, 0.9999); mypy strict, 38 tests, CI green</td><td><span class="src">windtunnel verify --scenario scenarios/*.json (CI step)</span></td></tr>
+    <tr><td>Originality</td><td>10%</td><td>Every attacker is compared with an honest twin with the same resources in the same run, turning attack research into a pass/fail merge gate. Existing Yuma simulators compare Yuma variants; none plugs in your reward code and adversaries</td><td><span class="src">README "How Windtunnel relates to existing Yuma tools"</span></td></tr>
+    <tr><td>Developer experience</td><td>15%</td><td>60-second quickstart, numpy-only core, SDK as an optional extra, cached snapshots so tests and CI never need the network, Markdown scorecard in the job summary, a clickable viewer</td><td><span class="src">README quickstart; pyproject.toml [chain] extra</span></td></tr>
+    <tr><td>Interop</td><td>15%</td><td>Imports the public <code>bittensor</code> SDK (v11.3, read-only, no wallet) to read a subnet's hyperparameters, metagraph (stake, permits, incentive) and weights, and maps them onto the simulator; mirrors the subnet template's scoring loop and the SDK's u16 weight conversion</td><td><span class="src">src/windtunnel/chain.py; scenarios/sn8, sn64, sn106</span></td></tr>
   </table></div>
 </section>
 
@@ -559,6 +562,9 @@ flowchart LR
       <li><b>Scorecard numbers (+591%, +137%, +108%, 1/6, 2/6, 6/6)</b>: high for this model · <span class="src">windtunnel run -c windtunnel.toml (4 seeds × 48 tempos), site/report.json</span></li>
       <li><b>1-tempo reveal leaves weight copying at +12%; 6 tempos gives +3%</b>: moderate (model assumptions on drift and validator cost) · <span class="src">parameter sweep during development; hardened.py docstring</span></li>
       <li><b>Chain defaults (kappa 32767, bonds MA 900000, penalty 65535, liquid alpha 45875/58982)</b>: high · <span class="src">subtensor v508 runtime/src/lib.rs, pallets/subtensor/src/lib.rs</span></li>
+      <li><b>Port reproduces on-chain incentive on SN64, SN8, SN106 (r = 1.0000, 1.0000, 0.9999)</b>: high · <span class="src">scenarios/*.json (finney block ~9,755,127); windtunnel verify --scenario; CI</span></li>
+      <li><b>Real-subnet stress results (5/6 within tolerance each; weight copier +17.1/+12.8/+13.1% falling to +4.5/+4.6/+3.1% at 8 tempos)</b>: moderate (reference reward, modelled costs and churn) · <span class="src">site/subnets/report.json, 8 seeds × 48 tempos</span></li>
+      <li><b>Risk: real-subnet page read as an accusation</b> · page and README frame it as a parameter stress test under modelled attacks; subnets' reward code is not imported</li>
       <li><b>Risk: judges read PASS as "secure"</b> · README "Model and limits" states PASS means "does not pay under these assumptions"</li>
       <li><b>Risk: float64, no registration or coinbase modelling</b> · disclosed; fidelity tests bound the error (±2 u16, 1e-3)</li>
       <li><b>Risk: jittered Sybils not yet in the library</b> · listed as next attack in README</li>
@@ -616,7 +622,7 @@ flowchart LR
 <script>
 (function () {
   // Task tracker data. Statuses: To do, In progress, Needs your decision, Blocked, Done, Moved.
-  var UPDATED = "18 December 2026, 09:30 IST";
+  var UPDATED = "19 December 2026, 14:00 IST";
   var STAGES = [
     { k: "now", label: "Now" },
     { k: "next", label: "Next" },
@@ -625,11 +631,14 @@ flowchart LR
   var STATUSES = ["To do", "In progress", "Needs your decision", "Blocked", "Done", "Moved"];
   var TASKS = [
     { id: 1, s: "now", st: "Done", size: "M", t: "Yuma Consensus port + fidelity tests", what: "Float64 port of subtensor v508 epoch, Yuma 2 and 3", why: "Everything rests on it", how: "Line-by-line from run_epoch.rs and math.rs", done: "windtunnel verify matches subtensor vectors", ref: "src/windtunnel/yuma.py" },
-    { id: 2, s: "now", st: "Done", size: "M", t: "Attack library, simulator, scorecard", what: "6 attacks with honest twins", why: "The core product", how: "sim.py, attacks.py, scorecard.py", done: "26 tests green", ref: "src/windtunnel" },
+    { id: 2, s: "now", st: "Done", size: "M", t: "Attack library, simulator, scorecard", what: "6 attacks with honest twins", why: "The core product", how: "sim.py, attacks.py, scorecard.py", done: "26 tests green (38 with import)", ref: "src/windtunnel" },
     { id: 3, s: "now", st: "Done", size: "S", t: "CLI, CI gate, GitHub Action, viewer", what: "run / ci / verify / attacks", why: "How teams adopt it", how: "cli.py, action.yml, report.py", done: "CI green, Pages live", ref: "bittensor-windtunnel.pages.dev" },
     { id: 4, s: "now", st: "Done", size: "S", t: "Demo film (2:09, 1080p)", what: "Real CLI output + live viewer, captions, synthesized score", why: "Required deliverable", how: "film/ HTML scenes, headless Chrome, ffmpeg", done: "mp4 in film/out", ref: "film/out/windtunnel-demo-1080p.mp4" },
     { id: 5, s: "decide", st: "Needs your decision", size: "S", t: "Upload film to YouTube", what: "Upload mp4 with the title and description above", why: "HackQuest needs a video link", how: "Lokesh's YouTube", done: "Link pasted in Demo video field", ref: "" },
     { id: 6, s: "decide", st: "Needs your decision", size: "S", t: "Submit on HackQuest", what: "Paste the fields above", why: "Entry counts only once submitted", how: "HackQuest project page, Track 2", done: "Submission confirmed", ref: "hackquest.io/hackathons/2026-Bittensor-Global-Hackathon" },
+    { id: 8, s: "now", st: "Done", size: "M", t: "Real-subnet import + stress report", what: "windtunnel import / stress / verify --scenario", why: "Judge review: Interop 5/10, never touched a real subnet", how: "bittensor SDK read-only, cached JSON snapshots, scenarios", done: "3 live subnets on /subnets, r >= 0.9999, CI uses fixtures", ref: "bittensor-windtunnel.pages.dev/subnets" },
+    { id: 9, s: "now", st: "Done", size: "S", t: "Film v2 re-cut (2:32)", what: "+591% -> blocked in the first 10 s; real-subnet scene", why: "Lead with the strongest number", how: "film/ pipeline, captions only, synthesized score", done: "mp4 in film/out", ref: "film/out/windtunnel-demo-v2-1080p.mp4" },
+    { id: 10, s: "decide", st: "Needs your decision", size: "S", t: "Upload film v2 and swap the video link", what: "Upload windtunnel-demo-v2-1080p.mp4", why: "v2 leads with the hook and shows interop", how: "Lokesh's YouTube", done: "New link in Demo video field", ref: "" },
     { id: 7, s: "next", st: "To do", size: "M", t: "Jittered Sybil attack + registration-burn break-even", what: "Next attack in the library", why: "Most common real Sybil pattern", how: "New attack + sweep on registration cost", done: "Scorecard row", ref: "" }
   ];
   var stageLabel = {}; STAGES.forEach(function (s) { stageLabel[s.k] = s.label; });
