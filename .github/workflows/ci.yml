@@ -19,6 +19,10 @@ jobs:
       - run: uv run pytest
       - name: Yuma fidelity (subtensor v508 test vectors)
         run: uv run windtunnel verify
+      - name: Live-data fidelity (cached finney snapshots, no network)
+        run: uv run windtunnel verify --scenario scenarios/*.json
+      - name: Real-subnet scenario runs offline
+        run: uv run windtunnel run --scenario scenarios/sn106-finney.json --seeds 2 -a sniper,weight_copy
       - name: Gate the hardened example (dogfooding the CI mode)
         run: uv run windtunnel ci examples/mechanisms/hardened.py:HardenedOracle -o out
       - name: The vulnerable example must be caught

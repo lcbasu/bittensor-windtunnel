@@ -16,6 +16,10 @@ classifiers = [
   "Topic :: Scientific/Engineering",
 ]
 
+[project.optional-dependencies]
+# read-only import of real subnets (windtunnel import); the simulator itself never needs it
+chain = ["bittensor>=11.3"]
+
 [project.urls]
 Repository = "https://github.com/lcbasu/bittensor-windtunnel"
 
@@ -45,6 +49,12 @@ files = ["src/windtunnel"]
 module = ["tomllib"]
 ignore_missing_imports = true
 
+# optional extra: CI type-checks without it installed, so never follow it locally either
+[[tool.mypy.overrides]]
+module = ["bittensor", "bittensor.*"]
+follow_imports = "skip"
+ignore_missing_imports = true
+
 [tool.ruff]
 line-length = 110
 target-version = "py312"
@@ -54,3 +64,4 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/windtunnel/report.py" = ["E501"]
+"src/windtunnel/stress.py" = ["E501"]

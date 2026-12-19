@@ -183,7 +183,9 @@ a{color:var(--acc)}
 <div class="mech" id="mechs"></div>
 <div class="card" style="margin-top:22px"><h2>Run it on your subnet</h2>
 <pre>uvx --from git+https://github.com/lcbasu/bittensor-windtunnel windtunnel run my_subnet.py:MyMechanism
-windtunnel ci my_subnet.py:MyMechanism   # exit 1 if any attack out-earns honest work</pre></div>
+windtunnel ci my_subnet.py:MyMechanism   # exit 1 if any attack out-earns honest work
+windtunnel import --netuid 64            # read a live subnet (read-only), then: windtunnel run --scenario scenarios/sn64-finney.json</pre>
+<p style="margin:10px 0 0;color:var(--muted);font-size:13.5px">New: <a href="subnets/">real subnets in the wind tunnel</a>, three live subnets imported read-only and stress-tested under the six modelled attacks.</p></div>
 <footer id="foot"></footer>
 </div>
 <script>
